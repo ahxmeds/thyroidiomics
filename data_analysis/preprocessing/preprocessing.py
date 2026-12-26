@@ -69,7 +69,7 @@ def preprocess_one_image(stpath, gtpath):
         spacing = 2*spacing
         print(f'New spacing: {spacing}')
 
-    # fill holes, because that's Maziar's favourite activity
+    # fill holes smaller than 10 pixels using 8-connectivity and convert the mask to integers.
     gt_final = remove_small_holes(gt_final, area_threshold=10, connectivity=2).astype(int)
 
     # convert the numpy arrays to sitk nifti image class
